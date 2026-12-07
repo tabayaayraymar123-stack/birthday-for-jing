@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Jing ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff0f3;
+    color: #704353;
+    text-align: center;
+}
+
+section {
+    padding: 75px 20px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#713b5270,#713b5270),
+    url('images/cover.jpg') center/cover;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 65px);
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+button {
+    border: none;
+    background: #d65c7c;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #a93e60;
+}
+
+h2 {
+    color: #bd5573;
+    margin-bottom: 25px;
+}
+
+.message {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.gallery {
+    max-width: 950px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #b76c8050;
+}
+
+.gallery p {
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.secret {
+    background: #ffe0e8;
+}
+
+.envelope {
+    font-size: 90px;
+    cursor: pointer;
+    transition: .4s;
+    margin: 20px;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(5deg);
+}
+
+#letter {
+    display: none;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #fffaf0;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    box-shadow: 0 8px 30px #a55b6b40;
+}
+
+#letter p {
+    margin-bottom: 18px;
+}
+
+.highlight {
+    color: #c04469;
+    text-align: center;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    font-weight: bold;
+}
+
+footer {
+    background: #a94362;
+    color: white;
+    padding: 30px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#musicButton {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    margin: 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music/birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()">
+🎵 Play Music
+</button>
+
+<!-- BIRTHDAY COVER -->
+
+<section class="hero">
+    <p>A LITTLE SURPRISE FOR YOU</p>
+
+    <h1>Happy Birthday, Jing! 🎂</h1>
+
+    <p>To the woman I will always choose. ❤️</p>
+
+    <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+        Open Your Surprise ✨
+    </button>
+</section>
+
+<!-- BIRTHDAY GREETING -->
+
+<section>
+    <h2>To My Dearest Jing 🌷</h2>
+
+    <div class="message">
+        <p>
+        Today is your special day, and I want to remind
+        you how much you mean to me.
+        </p>
+
+        <br>
+
+        <p>
+        You are not only my wife, but also the loving
+        mother of our Ayun and the woman who makes
+        our little family complete.
+        </p>
+
+        <br>
+
+        <p>
+        I hope this little surprise makes you smile.
+        You deserve all the love and happiness in
+        the world.
+        </p>
+
+        <br>
+
+        <p>Happy Birthday, mahalq! ❤️</p>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+
+<section id="memories">
+    <h2>Our Little Memories 📸</h2>
+
+    <p>Some moments I will always treasure.</p>
+
+    <div class="gallery">
+
+        <div>
+            <img src="images/photo1.jpg" alt="Memory 1">
+            <p>Beautiful moments ❤️</p>
+        </div>
+
+        <div>
+            <img src="images/photo2.jpg" alt="Memory 2">
+            <p>My favorite people 💕</p>
+        </div>
+
+        <div>
+            <img src="images/photo3.jpg" alt="Memory 3">
+            <p>Our little happiness 🌷</p>
+        </div>
+
+        <div>
+            <img src="images/photo4.jpg" alt="Memory 4">
+            <p>Memories to keep forever ✨</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECRET LETTER -->
+
+<section class="secret">
+
+    <h2>One More Thing... 💌</h2>
+
+    <p>
+    I have something special I want you to read.
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <p>Tap the envelope to open your letter.</p>
+
+    <div id="letter">
+
+        <h2>A Letter for My Mahal ❤️</h2>
+
+        <p>My Dearest Jing,</p>
+
+        <p>
+        Today is a special day because it celebrates the birth
+        of the woman who has brought so much love, happiness,
+        and meaning into my life. I may not always find the
+        right words to express how grateful I am to have you,
+        but on your birthday, I want you to know just how much
+        you mean to me.
+        </p>
+
+        <p>
+        First, thank you for being my partner in life and for
+        being such a loving and dedicated mother to our child.
+        I know that motherhood comes with countless sacrifices.
+        There are days when you get tired, moments when you have
+        to put your own needs aside, and times when you give so
+        much of yourself without expecting anything in return.
+        I see those sacrifices, and I want you to know that I
+        appreciate every single one of them.
+        </p>
+
+        <p>
+        Watching you raise our ayun makes me love and admire
+        you even more. You may sometimes doubt yourself or feel
+        that you are not doing enough, but I hope you realize
+        that you are doing a wonderful job. Our ayun is lucky
+        to have you as a mother, and I am blessed to have you
+        as my wife.
+        </p>
+
+        <p>
+        On this special day, I wish you more than just happiness.
+        I wish you good health, peace of mind, personal
+        fulfillment, and the opportunity to pursue your own
+        dreams. I hope you never lose the woman you were before
+        becoming a wife and mother. Beyond your responsibilities
+        to our family, you deserve time to rest, to enjoy life,
+        to laugh, and to do the things that make you happy.
+        </p>
+
+        <p>
+        I know I am not a perfect husband. There may be times
+        when I fail to express my love, when I fall short of
+        your expectations, or when I don't fully understand
+        what you are going through. But please know that I am
+        still learning, and I will continue to work on myself
+        to become a better husband and father.
+        </p>
+
+        <p>
+        As we continue this journey together, I promise to
+        share the responsibilities, celebrate our little
+        victories, face our challenges, and stand beside you
+        through every season of life. I don't just want to
+        grow old with you; I want us to grow together, build
+        beautiful memories, and watch our son grow in a home
+        filled with love.
+        </p>
+
+        <p class="highlight">
+        Happy Birthday, mahalq!
+        </p>
+
+        <p>
+        Thank you for being you. Thank you for choosing this
+        life with me. And most importantly, thank you for
+        giving our child a mother's love that no one else
+        can replace.
+        </p>
+
+        <p>
+        May you always remember that before you became a
+        mother, you were the woman I fell in love with, and
+        after all these years and all the changes life brings,
+        you will always be the woman I choose.
+        </p>
+
+        <p class="highlight">
+        I love you, today, tomorrow, and in all the years
+        that are yet to come.
+        </p>
+
+        <p class="signature">
+        Forever yours. ❤️
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FAMILY CLOSING -->
+
+<section>
+
+    <h2>My Greatest Blessing ❤️</h2>
+
+    <div class="message">
+        <p>
+        You, me, and Ayun.
+        </p>
+
+        <br>
+
+        <p>
+        My favorite people. My greatest blessing.
+        My home will always be wherever you two are.
+        </p>
+
+        <br>
+
+        <h2>Happy Birthday, Jing! ❤️</h2>
+    </div>
+
+</section>
+
+<footer>
+    Made with love, especially for Jing. ❤️
+    <br>
+    Forever yours.
+</footer>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+function toggleMusic() {
+
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            button.innerHTML = "⏸ Pause Music";
+        }).catch(() => {
+            button.innerHTML = "🎵 Try Again";
+        });
+
+    } else {
+
+        music.pause();
+        button.innerHTML = "🎵 Play Music";
+
+    }
+}
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    if (letter.style.display === "block") {
+        letter.style.display = "none";
+    } else {
+        letter.style.display = "block";
+        letter.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
